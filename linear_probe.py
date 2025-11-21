@@ -501,11 +501,7 @@ def main(args):
         world_size = dist.get_world_size()
     else:
         world_size = 4
-    if args.sensor_only:
-        run_name = f"{args.sensor_model_name}_{args.dataset_name}_linear_probe_{args.batch_size* world_size}_linearEpoch={args.linear_epochs}"
-    else:
-        sensor_tag = "_supervision" if args.supervision else ""
-        run_name = f"{args.model_name}_{args.dataset_name}_{args.ckpt_name}_{backbone.hparams.batch_size*4}_{backbone.hparams.epochs}_linear_probe_{args.batch_size* world_size}_linearEpoch={args.linear_epochs}{sensor_tag}"
+    run_name = f"{args.model_name}_{args.dataset_name}_{args.ckpt_name}_{backbone.hparams.batch_size*4}_{backbone.hparams.epochs}_linear_probe_{args.batch_size* world_size}_linearEpoch={args.linear_epochs}"
     is_master_process = os.environ.get("LOCAL_RANK", "0") == "0"
     logger = WandbLogger(project="Method_Linear_Probe", name=run_name) if is_master_process else False
 
@@ -532,9 +528,6 @@ if __name__ == "__main__":
     parser.add_argument('--lr', type=float, default=1e-3)
     parser.add_argument('--batch_size', type=int, default=8)
     parser.add_argument('--num_workers', type=int, default=8)
-    parser.add_argument('--supervision', type=bool, default=False, help='If True, skip backbone weight loading and run with frozen hyperparameter configs only')
-    parser.add_argument('--sensor_only', action='store_true', help='Train sensor-only model from scratch (no checkpoint)')
-    parser.add_argument('--sensor_model_name', type=str, default='dlinear', choices=['dlinear', 'timesnet', 'moment', 'mantis', 'imu2clip', 'comodo'])
     parser.add_argument('--embedding_dim', type=str, default=256, help='for sensor only mode')
 
     args = parser.parse_args()

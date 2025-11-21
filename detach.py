@@ -13,7 +13,7 @@ from model import SensorSpatialEncoder, SensorTemporalEncoder, SensorModel, Visi
 
 
 
-class MethodLightningModule(pl.LightningModule):
+class DetachLightningModule(pl.LightningModule):
 
     def __init__(self, args, datamodule=None):
         super().__init__()

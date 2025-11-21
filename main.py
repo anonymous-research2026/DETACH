@@ -12,7 +12,7 @@ import torch.distributed as dist
 
 # --- user define modules ---
 from datamodule import MethodDataModule
-from method import MethodLightningModule
+from supplementary.detach import DetachLightningModule
 
 
 ####################################################################
@@ -55,9 +55,9 @@ def set_model(args, datamodule):
 
     args.baseline_video_cache_dir = f"./video_caches/{args.model_name}/{args.dataset_name}"
     args.seed = 42
-    if args.model_name == "method":
+    if args.model_name == "detach":
         args.embedding_dim //= 2 # each encoder has half of total embedding_dim
-        return MethodLightningModule(args, datamodule)
+        return DetachLightningModule(args, datamodule)
     elif args.model_name == "comodo":
         from baseline_modules.comodo import initialize_comodo
         args.video_ckpt = "facebook/timesformer-base-finetuned-k400"
@@ -154,7 +154,7 @@ if __name__ == '__main__':
 
     # path hyperparameters
     parser.add_argument("--dataset_name", type=str, default="Opportunity++", help="Dataset name")
-    parser.add_argument("--model_name", type=str, default="method")
+    parser.add_argument("--model_name", type=str, default="detach")
     parser.add_argument("--project_name", type=str, default="Method_Test_Lightning", help="WandB project name")
     parser.add_argument("--save_stage_cache", type=bool, default=False, help="Whether use stage cache")
     parser.add_argument("--save_weights", type=bool, default=False, help="Whether save weights")
