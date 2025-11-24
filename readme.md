@@ -3,6 +3,13 @@
 This DETACH repository provides a unified pipeline for pretraining and linear probing for multimodal sensor–video action recognition.  
 It supports Opportunity++, HWU-USP, and any dataset formatted into 2-second trimmed windows.
 
+# 0. SetUp
+
+```
+    git clone https://github.com/anonymous-research2026/DETACH.git
+    cd DETACH
+```
+
 # 1. Pretraining Usage
 
 Run pretraining:
